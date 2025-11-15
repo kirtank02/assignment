@@ -2,6 +2,24 @@
 
 Complete step-by-step guide to deploy the Feedback Management Dashboard.
 
+## 🚀 Quick Start
+
+### Backend → Render (5 min)
+1. Go to [Render Dashboard](https://dashboard.render.com)
+2. New + → Web Service → Connect GitHub → Select repo
+3. Configure: Root Directory `backend`, Build `npm install`, Start `npm start`
+4. Add env vars: `NODE_ENV=production`, `PORT=10000`
+5. Deploy → Copy backend URL
+
+### Frontend → Vercel (3 min)
+1. Go to [Vercel Dashboard](https://vercel.com/dashboard)
+2. Add New → Project → Import GitHub → Select repo
+3. Configure: Root Directory `frontend`
+4. Add env var: `REACT_APP_API_URL=https://your-backend.onrender.com`
+5. Deploy → Done!
+
+---
+
 ## Prerequisites
 
 - GitHub account
@@ -71,7 +89,10 @@ curl -X POST https://your-backend.onrender.com/api/feedback \
 **Important Notes:**
 - Render free tier services spin down after 15 minutes of inactivity
 - First request after spin-down may take 30-60 seconds
-- Database is stored in the `data/` directory (persists between deployments)
+- **Database:** SQLite database is stored in the `data/` directory
+  - Data persists during service uptime (survives restarts)
+  - Data is lost on redeployments (Render free tier uses ephemeral filesystem)
+  - For production with persistent data, consider upgrading to Render paid tier or use external database (PostgreSQL, MongoDB Atlas, etc.)
 
 ---
 
@@ -189,6 +210,52 @@ const allowedOrigins = [
 - **Solution:** Check browser console for errors
 - **Solution:** Verify `vercel.json` rewrite rules are correct
 - **Solution:** Ensure `build` folder is generated correctly
+
+---
+
+## 💾 Database Information
+
+### SQLite Database on Render
+
+**Current Setup:**
+- Database file: `data/feedback.db` (created automatically)
+- Location: `backend/data/` directory
+- Initialization: Automatic on first server start
+
+**Persistence Behavior on Render Free Tier:**
+
+✅ **Data Persists:**
+- During service uptime (data survives restarts)
+- Between requests while service is running
+- During service restarts (not redeployments)
+
+❌ **Data Resets:**
+- On every code deployment/redeployment
+- When service is manually restarted from dashboard
+- If service is deleted and recreated
+
+**Why?** Render's free tier uses an ephemeral filesystem. The database file is stored in the service's filesystem, which is recreated on each deployment.
+
+### Solutions for Persistent Data
+
+**Option 1: Upgrade Render Plan**
+- Render paid plans offer persistent disk storage
+- Database will persist across deployments
+
+**Option 2: External Database (Recommended for Production)**
+- **PostgreSQL:** Use Render's PostgreSQL service (free tier available)
+- **MongoDB Atlas:** Free tier with 512MB storage
+- **Supabase:** Free PostgreSQL database
+- **Railway:** Free PostgreSQL database
+
+**Option 3: Database Backup Script**
+- Create a backup endpoint to export data
+- Restore on deployment (manual process)
+
+**For This Project:** The current SQLite setup works well for:
+- Development and testing
+- Demo/prototype applications
+- Low-traffic applications where data loss on redeploy is acceptable
 
 ---
 

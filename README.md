@@ -119,9 +119,11 @@ The frontend will run on `http://localhost:3000`
    - **Start Command:** `npm start`
    - **Environment Variables:**
      - `NODE_ENV=production`
-     - `PORT=5000` (optional, Render provides this)
+     - `PORT=10000`
 
 5. Deploy and copy the URL
+
+**Database Note:** SQLite database persists during service uptime but is reset on redeployments (Render free tier limitation). For production with persistent data, consider upgrading to Render paid tier or use an external database.
 
 ### Frontend Deployment (Vercel)
 
