@@ -1,0 +1,48 @@
+
+I need to build a feedback management dashboard where users submit feedback with name, email, message, and rating (1-5). Show all feedbacks in a table and analytics. What project structure should I use?
+
+Which languages and frameworks should I use for frontend and backend?
+
+Set up Express.js backend with package.json. Which dependencies do I need?
+
+Which middleware should I use for the backend?
+
+How do I set up CORS policy? Explain CORS and configure it for my frontend.
+
+Which database should I use for this project?
+
+Show me the syntax to connect SQLite database in Node.js.
+
+Create a feedbacks table with id, name, email, message, rating, and createdAt columns.
+
+Create POST /api/feedback endpoint with validation.
+
+Create GET /api/feedback endpoint to fetch all feedbacks.
+
+Create GET /api/stats endpoint for analytics (total, average, positive, negative counts).
+
+Set up React frontend. Which packages do I need?
+
+How do I connect frontend to backend API?
+
+Create FeedbackForm component with validation.
+
+Create FeedbackTable component to display all feedbacks.
+
+Create Analytics component showing stats cards.
+
+How do I style the app with modern CSS?
+
+Configure backend for Render deployment. What files and settings do I need?
+
+Configure frontend for Vercel deployment. What configuration is required?
+
+Give me Git commands to push code to my GitHub repository.
+
+Which deployment platforms are best for backend and frontend?
+
+Help me deploy backend to Render step by step.
+
+Help me deploy frontend to Vercel step by step.
+
+How do I test the deployed application?
