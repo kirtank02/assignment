@@ -1,0 +1,7 @@
+# Netlify/Vercel deployment configuration
+# The build output is in the 'build' folder
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
